@@ -1,13 +1,7 @@
+import { createRoot, hydrateRoot } from 'react-dom/client'
+import App from './App'
+import './index.css'
 
-  import { createRoot } from "react-dom/client";
-  import gsap from "gsap";
-  import { ScrollTrigger } from "gsap/ScrollTrigger";
-  import { Flip } from "gsap/Flip";
-  import { useGSAP } from "@gsap/react";
-  import App from "./App.tsx";
-  import "./index.css";
-
-  gsap.registerPlugin(ScrollTrigger, Flip, useGSAP);
-
-  createRoot(document.getElementById("root")!).render(<App />);
-  
+const root = document.getElementById('root')!
+if (root.hasChildNodes()) hydrateRoot(root, <App />)
+else createRoot(root).render(<App />)

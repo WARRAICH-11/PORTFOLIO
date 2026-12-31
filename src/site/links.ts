@@ -1,0 +1,5 @@
+export const email = 'code.hassan@outlook.com'
+export const booking = 'https://ironcordlabs.com/book-call'
+export const linkedin = 'https://www.linkedin.com/in/hassanwarraich11/'
+export const gitlab = 'https://gitlab.com/WARRAICH-11'
+export const github = 'https://github.com/WARRAICH-11'
