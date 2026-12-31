@@ -1,8 +1,6 @@
-
 image: node:22-alpine
 
-stages:
-  - build
+stages: [build, publish]
 
 build_portfolio:
   stage: build
@@ -13,11 +11,34 @@ build_portfolio:
     paths:
       - .npm/
   before_script:
+    - unset PORTFOLIO_GITHUB_TOKEN
     - npm config set cache .npm --global
   script:
     - npm ci
     - npm run build
+    - test -s dist/index.html
+    - test "$(cat dist/CNAME)" = 'warraich-11.is-a.dev'
   artifacts:
     paths:
       - dist/
     expire_in: 1 week
+
+sync_github:
+  stage: publish
+  image: alpine:3.23
+  needs:
+    - job: build_portfolio
+      artifacts: true
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main" && $CI_COMMIT_REF_PROTECTED == "true"'
+  resource_group: portfolio-github
+  environment:
+    name: github-pages
+    action: access
+  before_script:
+    - apk add --no-cache git ca-certificates
+  script:
+    - sh scripts/sync-github.sh
+  # Missing credentials are reported as a warning. A rejected push fails the job.
+  allow_failure:
+    exit_codes: [78]

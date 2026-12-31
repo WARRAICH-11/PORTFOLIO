@@ -6,10 +6,19 @@ The portfolio uses React, TypeScript and Vite. Use Node 22 and run `npm ci`, the
 
 ## Publishing
 
-- Keep the GitLab and GitHub `main` branches on the same version of the source. Push updates to both remotes. The existing Vercel integration builds from GitLab.
-- `npm run build` type-checks the client, builds the static assets and renders the initial HTML. Use `npm run preview` to check the output.
-- From a checkout with GitHub write access, `npm run deploy` runs the build and publishes only `dist/` to the GitHub repository’s `gh-pages` branch. The domain comes from `public/CNAME`. Keep the root paths, custom domain and HTTPS settings intact.
-- Both hosts use the custom domain for canonical and sharing links. Existing links such as [VISION](https://warraich-11.is-a.dev/#work/vision) use URL fragments and require no rewrite rules.
+Push website changes to **GitLab `main`**. Vercel builds from GitLab using its existing integration. Once the GitLab build passes, `sync_github` publishes the source to GitHub `main` and the same build output to `gh-pages`. GitHub Pages serves [warraich-11.is-a.dev](https://warraich-11.is-a.dev/) using `public/CNAME`. Keep this domain and the root asset paths intact.
+
+- Edit the site in GitLab. Changes made directly on GitHub can be replaced on the next sync. Both GitHub branches retain their own history.
+- Only protected `main` builds publish. The job skips stale builds and unchanged trees. Both branch updates run in one atomic push. The hosts finish deploying independently.
+- Public source includes `src/`, `public/`, the build configuration, documentation and sync script. Update the explicit path list in `scripts/sync-github.sh` if you add other top-level source files. Keep private data out of all public paths.
+- Check [GitLab pipelines](https://gitlab.com/WARRAICH-11/portfolio/-/pipelines) and [GitHub Pages runs](https://github.com/WARRAICH-11/PORTFOLIO/actions) for publication status. When a build or push fails, the previously published Pages site remains available.
+- To preview locally, run `npm run build` and `npm run preview`. Existing links such as [VISION](https://warraich-11.is-a.dev/#work/vision) use URL fragments and need no rewrite rules.
+
+### One-time access and token renewal
+
+1. Create a [fine-grained GitHub token](https://github.com/settings/personal-access-tokens/new?name=GitLab%20portfolio%20sync&target_name=WARRAICH-11&contents=write) for **WARRAICH-11/PORTFOLIO** only, with **Contents → Read and write**.
+2. In [GitLab CI/CD variables](https://gitlab.com/WARRAICH-11/portfolio/-/settings/ci_cd#js-cicd-variables-settings), set `PORTFOLIO_GITHUB_TOKEN` to the token. Choose **Masked and hidden**, enable **Protect variable**, disable **Expand variable reference** and scope it to `github-pages` when available. Never commit the token.
+3. Run a fresh pipeline for GitLab `main`. A missing token produces a warning in `sync_github`. Replace an expired or revoked token in the same variable and run a new pipeline.
 
 ## Editing
 
