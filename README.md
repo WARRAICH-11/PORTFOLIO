@@ -12,7 +12,7 @@ Push website changes to **GitLab `main`**. Vercel builds from GitLab using its e
 - Only protected `main` builds publish. The job skips stale builds and unchanged trees. Both branch updates run in one atomic push. The hosts finish deploying independently.
 - Public source includes `src/`, `public/`, the build configuration, documentation and sync script. Update the explicit path list in `scripts/sync-github.sh` if you add other top-level source files. Keep private data out of all public paths.
 - Check [GitLab pipelines](https://gitlab.com/WARRAICH-11/portfolio/-/pipelines) and [GitHub Pages runs](https://github.com/WARRAICH-11/PORTFOLIO/actions) for publication status. When a build or push fails, the previously published Pages site remains available.
-- To preview locally, run `npm run build` and `npm run preview`. Existing links such as [VISION](https://warraich-11.is-a.dev/#work/vision) use URL fragments and need no rewrite rules.
+- To preview locally, run `npm run build` and `npm run preview`. Each project has a static page such as [VISION](https://warraich-11.is-a.dev/work/vision/). The build creates the sitemap from the same project list and keeps older hash links working.
 
 ### One-time access and token renewal
 

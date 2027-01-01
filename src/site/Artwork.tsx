@@ -59,10 +59,10 @@ export function Artwork({ project }: { project: Project }) {
       className={'artwork ' + project.id}
       style={{ viewTransitionName: project.id + '-cover' }}
     >
-      {project.id === 'vision' && (
+      {(project.id === 'vision' || project.id === 'disargency') && (
         <img
           className="art-bg"
-          src="/images/vision.webp"
+          src={'/images/' + project.id + '.webp'}
           width="2172"
           height="724"
           loading="lazy"
@@ -90,7 +90,8 @@ export function Artwork({ project }: { project: Project }) {
       {project.id === 'goldtrack' && <Bullion />}
       {project.id === 'navigator' && <NavigatorMap />}
       {project.id === 'solarspark' && <SolarLandscape />}
-      {project.id !== 'vision' && <Wordmark project={project} />}
+      {project.id === 'disargency' && <span className="field-title">DISARGENCY</span>}
+      {project.id !== 'vision' && project.id !== 'disargency' && <Wordmark project={project} />}
     </span>
   )
 }

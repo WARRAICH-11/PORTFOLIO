@@ -44,6 +44,33 @@ export const projects: Project[] = [
     },
   },
   {
+    id: 'disargency',
+    name: 'DISARGENCY',
+    category: 'Offline field notes for humanitarian teams',
+    pitch: 'Record a request offline and hand over encrypted field notes.',
+    story:
+      'I built DISARGENCY for field teams working without a network. With permission, a responder records a request, checks the transcript with the speaker and shares an encrypted notebook with the next team. Speech recognition runs on the device in eight languages, including Urdu, English and Arabic.',
+    stack: ['Rust', 'SQLite', 'tinyasr', 'Android', 'SwiftUI'],
+    repository: github + '/DISARGENCY',
+    example: {
+      title: 'Confirm a request for drinking water',
+      choices: [
+        {
+          label: 'Check the transcript',
+          detail:
+            '“We need drinking water near the school.” The responder reads the note back and checks which entrance the speaker means.',
+          source: 'On-device transcription · No connection required',
+        },
+        {
+          label: 'Hand over notes',
+          detail:
+            'The speaker confirms the east gate. With permission to share the notebook, the responder exports an encrypted file and sends the passphrase separately.',
+          source: 'Encrypted notebook · Reviewed by the receiving team',
+        },
+      ],
+    },
+  },
+  {
     id: 'convobrain',
     name: 'ConvoBrain',
     category: 'Document search',
@@ -201,3 +228,12 @@ export const projects: Project[] = [
     },
   },
 ]
+
+export function projectPath(project: Project) {
+  return '/work/' + project.id + '/'
+}
+
+export function projectAt(path: string) {
+  const normalized = path.replace(/index\.html$/, '').replace(/\/?$/, '/')
+  return projects.find(project => projectPath(project) === normalized)
+}
